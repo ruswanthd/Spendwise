@@ -1,8 +1,25 @@
-import { BarChart3, PiggyBank, ShieldCheck, Wallet } from "lucide-react";
+import { BarChart3, PiggyBank, ShieldCheck, Volume2, VolumeX, Wallet } from "lucide-react";
+import { useSound } from "../context/SoundContext";
 
 export function AuthShell({ title, subtitle, children }) {
+  const { soundEnabled, toggleSound } = useSound();
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-[#F4F6FA]">
+    <div className="min-h-screen grid lg:grid-cols-2 bg-[#F4F6FA] relative">
+      {/* Subtle sound toggle in top-right corner */}
+      <button
+        type="button"
+        onClick={toggleSound}
+        className="fixed top-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-200 shadow-sm px-3 py-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+        aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+        title={soundEnabled ? "Sound effects on" : "Sound effects muted"}
+      >
+        {soundEnabled ? (
+          <Volume2 className="h-4 w-4 text-indigo-600" />
+        ) : (
+          <VolumeX className="h-4 w-4 text-slate-400" />
+        )}
+        <span className="hidden sm:inline">{soundEnabled ? "Sound On" : "Muted"}</span>
+      </button>
       {/* Left Brand Panel */}
       <div className="hidden lg:flex flex-col justify-between bg-navy-900 text-white p-12 relative overflow-hidden">
         <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-indigo-600/25 blur-3xl pointer-events-none" />

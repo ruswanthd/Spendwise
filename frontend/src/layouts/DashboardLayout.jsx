@@ -298,7 +298,7 @@ export function DashboardLayout() {
         </header>
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto print-full">
-          <div key={location.pathname} className="animate-fade-in-up">
+          <div key={location.pathname} className="animate-fade-in">
             <Outlet />
           </div>
         </main>

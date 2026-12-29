@@ -6,7 +6,6 @@ import { ToastProvider } from "./context/ToastContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { IntroSplash } from "./components/IntroSplash";
 import { DashboardLayout } from "./layouts/DashboardLayout";
-import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -33,6 +32,12 @@ function shouldPlayIntroOnLaunch() {
   }
 }
 
+function HomeRedirect() {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <LoadingSpinner fullScreen label="Loading SpendWise..." />;
+  return <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />;
+}
+
 function PublicOnlyRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
   if (loading) return <LoadingSpinner fullScreen label="Loading SpendWise..." />;
@@ -52,10 +57,6 @@ export default function App() {
     setShowIntro(false);
   }, []);
 
-  const handleReplayIntro = useCallback(() => {
-    setShowIntro(true);
-  }, []);
-
   return (
     <SoundProvider>
       <ToastProvider>
@@ -63,11 +64,8 @@ export default function App() {
           {showIntro && <IntroSplash onFinish={handleFinishIntro} />}
           <BrowserRouter>
             <Routes>
-              {/* Animated Landing Page */}
-              <Route
-                path="/"
-                element={<LandingPage onReplayIntro={handleReplayIntro} />}
-              />
+              {/* Smart entry: authenticated -> Dashboard, new/logged-out -> Login */}
+              <Route path="/" element={<HomeRedirect />} />
 
               {/* Auth routes */}
               <Route
@@ -109,7 +107,7 @@ export default function App() {
               </Route>
 
               {/* Fallback */}
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<HomeRedirect />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>
