@@ -15,11 +15,14 @@ import {
   Tags,
   UploadCloud,
   User,
+  Volume2,
+  VolumeX,
   Wallet,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import { useSound } from "../context/SoundContext";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -51,6 +54,7 @@ const PAGE_TITLES = {
 
 export function DashboardLayout() {
   const { user, logout } = useAuth();
+  const { soundEnabled, toggleSound, play } = useSound();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -252,9 +256,24 @@ export function DashboardLayout() {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleSound}
+              className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-indigo-600 transition-colors"
+              aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+              title={soundEnabled ? "Sound effects on" : "Sound effects muted"}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-5 w-5 text-indigo-600" />
+              ) : (
+                <VolumeX className="h-5 w-5 text-slate-400" />
+              )}
+            </button>
+
             <Link
               to="/transactions/new"
+              onClick={() => play("click")}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3.5 py-2 text-sm font-semibold transition-colors"
             >
               <Plus className="h-4 w-4" />
@@ -279,7 +298,9 @@ export function DashboardLayout() {
         </header>
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto print-full">
-          <Outlet />
+          <div key={location.pathname} className="animate-fade-in-up">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

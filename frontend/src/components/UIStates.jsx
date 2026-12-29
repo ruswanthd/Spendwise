@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = "ma
       aria-labelledby="modal-title"
     >
       <div
-        className={`relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto`}
+        className={`relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-modal-pop`}
       >
         <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-100">
           <div>

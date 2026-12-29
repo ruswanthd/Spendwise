@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { playSound } from "../utils/sound";
 
 const ToastContext = createContext(null);
 
@@ -14,6 +15,7 @@ export function ToastProvider({ children }) {
     (message, type = "info", duration = 4000) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setToasts((prev) => [...prev, { id, message, type }]);
+      playSound(type === "success" ? "success" : type === "error" ? "error" : "info");
       if (duration > 0) {
         setTimeout(() => dismiss(id), duration);
       }
