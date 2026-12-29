@@ -106,7 +106,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Settings</h2>
         <p className="text-sm text-slate-500 mt-0.5">
@@ -115,7 +115,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Preferences Form */}
-      <form onSubmit={handleSaveProfile} className="card p-6 space-y-4">
+      <form onSubmit={handleSaveProfile} className="card p-5 sm:p-6 space-y-5">
         <h3 className="text-base font-bold text-slate-900">Profile & Financial Preferences</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -203,13 +203,13 @@ export default function SettingsPage() {
       </form>
 
       {/* Change Password Form */}
-      <form onSubmit={handleChangePassword} className="card p-6 space-y-4">
+      <form onSubmit={handleChangePassword} className="card p-5 sm:p-6 space-y-5">
         <div className="flex items-center gap-2">
           <KeyRound className="h-5 w-5 text-indigo-600" />
           <h3 className="text-base font-bold text-slate-900">Change Password</h3>
         </div>
-        <div className="grid grid-cols-1 gap-4 max-w-md">
-          <div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="sm:col-span-2">
             <label htmlFor="pw-current" className="label-text">
               Current Password
             </label>
@@ -250,8 +250,8 @@ export default function SettingsPage() {
             />
           </div>
         </div>
-        <div className="pt-2">
-          <button type="submit" className="btn-secondary" disabled={savingPassword}>
+        <div className="pt-2 flex justify-end">
+          <button type="submit" className="btn-secondary w-full sm:w-auto" disabled={savingPassword}>
             {savingPassword && <Loader2 className="h-4 w-4 animate-spin" />}
             Update Password
           </button>
@@ -259,12 +259,12 @@ export default function SettingsPage() {
       </form>
 
       {/* Session / Logout */}
-      <div className="card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-red-100">
+      <div className="card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-red-100">
         <div>
           <h3 className="text-base font-bold text-slate-900">Sign Out</h3>
           <p className="text-sm text-slate-500">End your current SpendWise session on this browser.</p>
         </div>
-        <button type="button" onClick={handleLogout} className="btn-danger">
+        <button type="button" onClick={handleLogout} className="btn-danger w-full sm:w-auto">
           <LogOut className="h-4 w-4" />
           Logout
         </button>
