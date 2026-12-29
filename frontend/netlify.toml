@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Proxy /api/* to the live Railway FastAPI backend so HttpOnly cookies remain same-origin!
+[[redirects]]
+  from = "/api/*"
+  to = "https://spendwise-api-production.up.railway.app/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback so React Router paths like /dashboard, /transactions, /import work on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,31 @@
+# Optional: Render Blueprint for SpendWise Backend
+# Free tier note:
+# - Render Free Web Service sleeps after 15 min of inactivity (~30-50s cold start).
+# - For a permanently free PostgreSQL database, create a free database at https://neon.tech
+#   and paste its connection string into DATABASE_URL in the Render dashboard.
+
+services:
+  - type: web
+    name: spendwise-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEFAULT_CURRENCY
+        value: INR
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
